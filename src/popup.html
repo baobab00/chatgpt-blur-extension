@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Blur 설정</title>
+  <style>
+    html, body {
+      width: 350px;
+      min-width: 380px;
+      max-width: 420px;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
+      background-color: #f6f8fa;
+      color: #222;
+      box-sizing: border-box;
+    }
+
+    .container {
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 400;
+      margin: 0;
+      color: #1a1a1a;
+    }
+
+    .section {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .option-row span {
+      flex-grow: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #4f8cff;
+      cursor: pointer;
+    }
+
+    .slider-label {
+      font-size: 13px;
+      color: #666;
+      margin-top: 10px;
+      font-weight: 400;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      flex-grow: 1;
+      height: 4px;
+      accent-color: #4f8cff;
+      background: #e3e8ef;
+      border-radius: 2px;
+    }
+
+    .slider-row span {
+      width: 32px;
+      text-align: right;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+    }
+
+    #applyBtn {
+      background: #f3f4f7;
+      color: #222;
+      border: 1px solid #d3d6de;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: none;
+      transition: background 0.15s, color 0.15s, border 0.15s;
+    }
+    #applyBtn:hover {
+      background: #e6e8ef;
+      border-color: #bfc3d1;
+    }
+    #applyBtn:active {
+      background: #e0e2e8;
+      color: #111;
+      border-color: #bfc3d1;
+    }
+
+    #toggleBtn {
+      transition: background 0.2s, color 0.2s, filter 0.2s;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+    }
+    #toggleBtn.blur-on {
+      background: linear-gradient(90deg, #3a3d4a 0%, #7a7e8a 100%);
+      color: #e6e6e6;
+      filter: blur(0.5px) brightness(0.92) saturate(0.9) contrast(0.95);
+      text-shadow: 0 1px 8px rgba(80,80,100,0.18);
+      border: 1.5px solid #bfc3d1;
+    }
+    #toggleBtn.blur-on:active {
+      background: linear-gradient(90deg, #23242b 0%, #5a5d6a 100%);
+    }
+    #toggleBtn.blur-off {
+      background: linear-gradient(90deg, #6fbaff 0%, #ff7eb3 100%);
+      color: #fff;
+      filter: none;
+      text-shadow: none;
+      border: none;
+    }
+    #toggleBtn.blur-off:active {
+      background: linear-gradient(90deg, #4f8cff 0%, #d63384 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🪄 𝐶ℎ𝑎𝑡𝐺𝑃𝑇 𝐵𝑙𝑢𝑟</h2>
+    <div style="text-align:left; font-size:12px; color:#888; margin-top:-8px; margin-bottom:0px; user-select:none;">
+      Contact: phn00dev@gmail.com
+    </div>
+    <div class="section">
+      <div class="option-row">
+        <input type="checkbox" id="blurTitles" />
+        <span>Blur Chat Titles</span>
+      </div>
+      <div class="option-row">
+        <input type="checkbox" id="blurContents" />
+        <span>Blur Chat Content</span>
+      </div>
+      <div class="option-row">
+        <input type="checkbox" id="autoBlur" />
+        <span>Auto Blur on Page Load</span>
+      </div>
+      <div class="slider-label">Blur Intensity</div>
+      <div class="slider-row">
+        <input type="range" id="blurStrength" min="0" max="15" step="1" value="6" />
+        <span id="blurValue">6px</span>
+      </div>
+    </div>
+    <button id="applyBtn">Apply Settings</button>
+    <button id="toggleBtn" class="blur-off">Blur Ø₣₣</button>
+    <div style="text-align:center; font-size:12px; color:#888; margin-top:4px; user-select:none;">
+      💫 Blur All → Ctrl+Shift+V<br>💫 Blur Select → Ctrl+Shift+Click
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* Chat Blur Extension - 공통 blur 스타일 */
+
+.chat-blur,
+.chat-content-blur {
+  filter: blur(var(--blur-amount, 6px)) !important;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.chat-blur:hover,
+.chat-content-blur:hover {
+  filter: none !important;
+  transform: scale(1.01);
+}
